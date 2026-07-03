@@ -38,6 +38,13 @@ def create_return(payload: ReturnCreate):
         )
         return _fetch_return(conn, ret_id)
 
+@router.get("", response_model=list[ReturnResponse])
+def list_returns():
+    with db_session() as conn:
+        ids = conn.execute("SELECT id FROM returns ORDER BY created_at DESC").fetchall()
+        return [_fetch_return(conn, r["id"]) for r in ids]
+
+
 @router.get("/{return_id}", response_model=ReturnResponse)
 def get_return(return_id: str):
     with db_session() as conn:
