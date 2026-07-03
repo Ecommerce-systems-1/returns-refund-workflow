@@ -36,10 +36,6 @@ def create_return(payload: ReturnCreate):
             (ret_id, payload.order_id, payload.order_item_id,
              payload.reason, "REQUESTED", refund, now, now)
         )
-        conn.execute(
-            "INSERT INTO return_events(return_id,from_status,to_status,occurred_at) VALUES (?,?,?,?)",
-            (ret_id, None, "REQUESTED", now)
-        )
         return _fetch_return(conn, ret_id)
 
 @router.get("/{return_id}", response_model=ReturnResponse)

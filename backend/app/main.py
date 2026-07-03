@@ -15,6 +15,10 @@ app = FastAPI(title="Returns & Refund Workflow", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 app.include_router(router)
 
-static_dir = os.path.join(os.path.dirname(__file__), "..", "..", "frontend", "out")
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+
+static_dir = "/app/frontend/out"
 if os.path.exists(static_dir):
     app.mount("/", StaticFiles(directory=static_dir, html=True), name="static")
